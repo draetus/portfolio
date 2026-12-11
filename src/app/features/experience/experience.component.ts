@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ExperienceItem } from '../../core/models/experience.model';
+import { LanguageService } from '../../core/i18n/language.service';
 import { ExperienceService } from '../../core/services/experience.service';
 
 @Component({
@@ -13,9 +13,6 @@ import { ExperienceService } from '../../core/services/experience.service';
 })
 export class ExperienceComponent {
 
-  readonly experienceItems: ExperienceItem[];
-
-  constructor(experienceService: ExperienceService) {
-    this.experienceItems = experienceService.getExperiences();
-  }
+  readonly t = inject(LanguageService).t;
+  readonly experienceItems = inject(ExperienceService).experiences;
 }

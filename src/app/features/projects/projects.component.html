@@ -1,46 +1,35 @@
 <section class="projects-page">
   <div class="projects-page__intro">
     <div>
-      <span class="projects-page__eyebrow">Projects</span>
-      <h1>Seven years of hands-on backend development, from Junior Developer to co-founding a production platform</h1>
-      <p>
-        A chronological look at the systems I've built, from my first mobile backend to a physical
-        access-control platform I co-founded and a 15+ year-old insurance core I help evolve today.
-        Each project reflects the technical decisions and trade-offs behind it.
-      </p>
+      <span class="projects-page__eyebrow">{{ t().projects.eyebrow }}</span>
+      <h1>{{ t().projects.title }}</h1>
+      <p>{{ t().projects.intro }}</p>
     </div>
 
     <aside class="projects-page__card">
-      <p class="projects-page__card-title">Career at a glance</p>
+      <p class="projects-page__card-title">{{ t().projects.cardTitle }}</p>
       <ul class="projects-page__card-list">
-        <li>7 production systems shipped across 2 companies over 7+ years</li>
-        <li>Backend architecture ranging from mobile social apps to enterprise legacy platforms</li>
-        <li>Hands-on with microservices, monoliths, async processing and REST/SOAP integration</li>
-        <li>Co-founded and still help maintain a platform running 1,000+ connected devices in production</li>
+        <li *ngFor="let item of t().projects.cardItems">{{ item }}</li>
       </ul>
       <div class="projects-page__pill-row">
-        <span>Java</span>
-        <span>Spring Boot</span>
-        <span>Microservices</span>
-        <span>AWS</span>
-        <span>REST/SOAP</span>
+        <span *ngFor="let pill of t().projects.pills">{{ pill }}</span>
       </div>
     </aside>
   </div>
 
   <div class="projects-page__section">
-    <div class="projects-page__tabs" role="tablist" aria-label="Projects by context">
+    <div class="projects-page__tabs" role="tablist" [attr.aria-label]="t().projects.tabsLabel">
       <button
-        *ngFor="let tab of tabs; let i = index"
+        *ngFor="let tab of tabs(); let i = index"
         type="button"
         role="tab"
         class="projects-page__tab"
-        [class.projects-page__tab--active]="tab === activeTab"
+        [class.projects-page__tab--active]="tab.id === activeTabId()"
         [id]="'projects-tab-' + tab.id"
-        [attr.aria-selected]="tab === activeTab"
+        [attr.aria-selected]="tab.id === activeTabId()"
         [attr.aria-controls]="'projects-panel-' + tab.id"
-        [attr.tabindex]="tab === activeTab ? 0 : -1"
-        (click)="selectTab(tab)"
+        [attr.tabindex]="tab.id === activeTabId() ? 0 : -1"
+        (click)="selectTab(tab.id)"
         (keydown)="onTabKeydown($event, i)">
         {{ tab.label }}
         <span class="projects-page__tab-count">{{ tab.projects.length }}</span>
@@ -50,12 +39,12 @@
     <div
       class="projects-page__panel"
       role="tabpanel"
-      [id]="'projects-panel-' + activeTab.id"
-      [attr.aria-labelledby]="'projects-tab-' + activeTab.id">
-      <p class="projects-page__panel-description">{{ activeTab.description }}</p>
+      [id]="'projects-panel-' + activeTab().id"
+      [attr.aria-labelledby]="'projects-tab-' + activeTab().id">
+      <p class="projects-page__panel-description">{{ activeTab().description }}</p>
 
       <div class="projects-page__grid">
-        <ng-container *ngFor="let project of activeTab.projects">
+        <ng-container *ngFor="let project of activeTab().projects">
           <ng-container *ngTemplateOutlet="projectCard; context: { $implicit: project, featured: project.featured }"></ng-container>
         </ng-container>
       </div>
@@ -65,7 +54,7 @@
 
 <ng-template #projectCard let-project let-featured="featured">
   <article class="project-card" [class.project-card--featured]="featured">
-    <span *ngIf="featured" class="project-card__featured-tag">Featured</span>
+    <span *ngIf="featured" class="project-card__featured-tag">{{ t().projects.featured }}</span>
 
     <header class="project-card__header">
       <div>
@@ -85,8 +74,8 @@
     </div>
 
     <div class="project-card__links" *ngIf="project.url || project.repositoryUrl">
-      <a *ngIf="project.url" class="project-card__link project-card__link--primary" [href]="project.url" target="_blank" rel="noopener noreferrer">Live demo</a>
-      <a *ngIf="project.repositoryUrl" class="project-card__link" [href]="project.repositoryUrl" target="_blank" rel="noopener noreferrer">Source code</a>
+      <a *ngIf="project.url" class="project-card__link project-card__link--primary" [href]="project.url" target="_blank" rel="noopener noreferrer">{{ t().projects.liveDemo }}</a>
+      <a *ngIf="project.repositoryUrl" class="project-card__link" [href]="project.repositoryUrl" target="_blank" rel="noopener noreferrer">{{ t().projects.sourceCode }}</a>
     </div>
   </article>
 </ng-template>

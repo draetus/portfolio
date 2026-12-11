@@ -1,12 +1,10 @@
 <section class="not-found-page">
   <span class="not-found-page__eyebrow">404</span>
-  <h1>Page not found</h1>
-  <p>
-    The page you're looking for doesn't exist or may have moved. Use the links below to get back on track.
-  </p>
+  <h1>{{ t().notFound.title }}</h1>
+  <p>{{ t().notFound.message }}</p>
 
   <div class="not-found-page__actions">
-    <a class="not-found-page__button" routerLink="/">Back to Home</a>
-    <a class="not-found-page__button not-found-page__button--outline" routerLink="/projects">View Projects</a>
+    <a class="not-found-page__button" routerLink="/">{{ t().notFound.backHome }}</a>
+    <a class="not-found-page__button not-found-page__button--outline" routerLink="/projects">{{ t().notFound.viewProjects }}</a>
   </div>
 </section>

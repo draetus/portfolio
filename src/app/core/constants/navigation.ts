@@ -1,9 +1,9 @@
 import { NavItem } from '../models/nav-item.model';
 
 export const NAVIGATION: NavItem[] = [
-  { label: 'Home', route: '/' },
-  { label: 'Experience', route: '/experience' },
-  { label: 'Projects', route: '/projects' },
-  { label: 'Skills', route: '/skills' },
-  { label: 'Contact', route: '/contact' }
+  { key: 'home', route: '/' },
+  { key: 'experience', route: '/experience' },
+  { key: 'projects', route: '/projects' },
+  { key: 'skills', route: '/skills' },
+  { key: 'contact', route: '/contact' }
 ];

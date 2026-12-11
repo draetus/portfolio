@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { SkillCategory } from '../../core/models/skill.model';
+import { LanguageService } from '../../core/i18n/language.service';
 import { SkillsService } from '../../core/services/skills.service';
 
 @Component({
@@ -13,9 +13,6 @@ import { SkillsService } from '../../core/services/skills.service';
 })
 export class SkillsComponent {
 
-  readonly skillCategories: SkillCategory[];
-
-  constructor(skillsService: SkillsService) {
-    this.skillCategories = skillsService.getCategories();
-  }
+  readonly t = inject(LanguageService).t;
+  readonly skillCategories = inject(SkillsService).categories;
 }

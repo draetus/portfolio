@@ -2,33 +2,31 @@
   <div class="site-footer__top">
     <div class="site-footer__brand">
       <p class="site-footer__name">Maurício Macário de Farias Jr.</p>
-      <p class="site-footer__tagline">
-        Backend Engineer building scalable systems with Java, Spring Boot and AWS.
-      </p>
-      <p class="site-footer__location">Remote · Brazil (GMT-3) · Open to international opportunities</p>
+      <p class="site-footer__tagline">{{ t().footer.tagline }}</p>
+      <p class="site-footer__location">{{ t().footer.location }}</p>
     </div>
 
-    <nav class="site-footer__nav" aria-label="Footer navigation">
-      <p class="site-footer__heading">Navigation</p>
+    <nav class="site-footer__nav" [attr.aria-label]="t().footer.navigationLabel">
+      <p class="site-footer__heading">{{ t().footer.navigation }}</p>
       @for (item of navLinks; track item.route) {
-        <a [routerLink]="item.route">{{ item.label }}</a>
+        <a [routerLink]="item.route">{{ t().nav[item.key] }}</a>
       }
     </nav>
 
     <div class="site-footer__contact">
-      <p class="site-footer__heading">Get in touch</p>
+      <p class="site-footer__heading">{{ t().footer.getInTouch }}</p>
       <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
       <a [href]="contact.linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
       <a [href]="contact.whatsappUrl" target="_blank" rel="noopener noreferrer">WhatsApp</a>
       <a class="site-footer__resume" href="resume/resume.pdf" download="Mauricio-Macario-Resume.pdf">
-        Download CV
+        {{ t().common.downloadCv }}
         <span>↓</span>
       </a>
     </div>
   </div>
 
   <div class="site-footer__bottom">
-    <p>© {{ currentYear }} Maurício Macário de Farias Jr. All rights reserved.</p>
-    <p>Built with Angular &amp; TailwindCSS</p>
+    <p>© {{ currentYear }} Maurício Macário de Farias Jr. {{ t().footer.rights }}</p>
+    <p>{{ t().footer.builtWith }}</p>
   </div>
 </footer>

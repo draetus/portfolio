@@ -1,6 +1,7 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { CONTACT_INFO } from '../../core/constants/contact-info';
+import { LanguageService } from '../../core/i18n/language.service';
 
 interface ContactMethod {
   label: string;
@@ -22,27 +23,33 @@ interface ContactMethod {
 })
 export class ContactComponent {
 
-  readonly contactMethods: ContactMethod[] = [
-    {
-      label: 'LinkedIn',
-      value: CONTACT_INFO.linkedinHandle,
-      href: CONTACT_INFO.linkedinUrl,
-      cta: 'Connect on LinkedIn',
-      external: true
-    },
-    {
-      label: 'Email',
-      value: CONTACT_INFO.email,
-      href: `mailto:${CONTACT_INFO.email}`,
-      cta: 'Send an email'
-    },
-    {
-      label: 'Phone',
-      value: CONTACT_INFO.phoneDisplay,
-      href: CONTACT_INFO.phoneHref,
-      cta: 'Call',
-      secondaryHref: CONTACT_INFO.whatsappUrl,
-      secondaryCta: 'WhatsApp'
-    }
-  ];
+  readonly t = inject(LanguageService).t;
+
+  readonly contactMethods = computed<ContactMethod[]>(() => {
+    const t = this.t().contact;
+
+    return [
+      {
+        label: 'LinkedIn',
+        value: CONTACT_INFO.linkedinHandle,
+        href: CONTACT_INFO.linkedinUrl,
+        cta: t.linkedinCta,
+        external: true
+      },
+      {
+        label: t.emailLabel,
+        value: CONTACT_INFO.email,
+        href: `mailto:${CONTACT_INFO.email}`,
+        cta: t.emailCta
+      },
+      {
+        label: t.phoneLabel,
+        value: CONTACT_INFO.phoneDisplay,
+        href: CONTACT_INFO.phoneHref,
+        cta: t.phoneCta,
+        secondaryHref: CONTACT_INFO.whatsappUrl,
+        secondaryCta: 'WhatsApp'
+      }
+    ];
+  });
 }

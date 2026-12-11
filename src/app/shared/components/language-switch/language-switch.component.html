@@ -1,0 +1,15 @@
+<div class="lang-switch" role="group" [attr.aria-label]="t().navbar.languageSwitch">
+  @for (option of languages; track option.code) {
+    <button
+      type="button"
+      class="lang-switch__option"
+      [class.lang-switch__option--active]="option.code === language()"
+      [attr.aria-pressed]="option.code === language()"
+      [attr.aria-label]="option.name"
+      [attr.lang]="option.htmlLang"
+      [title]="option.name"
+      (click)="select(option.code)">
+      {{ option.label }}
+    </button>
+  }
+</div>

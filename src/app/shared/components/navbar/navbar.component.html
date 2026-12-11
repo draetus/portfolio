@@ -9,7 +9,7 @@
             #menuToggle
             class="menu-toggle"
             type="button"
-            [attr.aria-label]="isMenuOpen ? 'Fechar menu' : 'Abrir menu'"
+            [attr.aria-label]="isMenuOpen ? t().navbar.closeMenu : t().navbar.openMenu"
             [attr.aria-expanded]="isMenuOpen"
             (click)="toggleMenu()">
             <span></span>
@@ -29,7 +29,7 @@
                     routerLinkActive="active"
                     [routerLinkActiveOptions]="{ exact: item.route === '/' }"
                     (click)="closeMenu()">
-                    {{ item.label }}
+                    {{ t().nav[item.key] }}
                 </a>
             }
 
@@ -38,11 +38,13 @@
                 href="resume/resume.pdf"
                 download="Mauricio-Macario-Resume.pdf"
                 (click)="closeMenu()">
-                Download CV
+                {{ t().common.downloadCv }}
                 <span>↓</span>
             </a>
 
         </div>
+
+        <app-language-switch class="language-switch" />
 
     </div>
 

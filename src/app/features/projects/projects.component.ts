@@ -1,14 +1,17 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { ProjectItem } from '../../core/models/project.model';
+import { LanguageService } from '../../core/i18n/language.service';
+import { ProjectGroup, ProjectItem } from '../../core/models/project.model';
 import { ProjectService } from '../../core/services/project.service';
 
 interface ProjectTab {
-  id: string;
+  id: ProjectGroup;
   label: string;
   description: string;
   projects: ProjectItem[];
 }
+
+const TAB_ORDER: ProjectGroup[] = ['sulamerica', 'palmsoft', 'personal'];
 
 @Component({
   selector: 'app-projects',
@@ -20,41 +23,31 @@ interface ProjectTab {
 })
 export class ProjectsComponent {
 
-  readonly tabs: ProjectTab[];
-  activeTab: ProjectTab;
+  private readonly projectService = inject(ProjectService);
 
-  constructor(projectService: ProjectService) {
-    const projects = projectService.getProjects();
-    const byCompany = (company: string) =>
-      projects
-        .filter(project => project.company === company)
-        .sort((a, b) => Number(b.featured) - Number(a.featured));
+  readonly t = inject(LanguageService).t;
+  readonly activeTabId = signal<ProjectGroup>(TAB_ORDER[0]);
 
-    this.tabs = [
-      {
-        id: 'sulamerica',
-        label: 'SulAmérica',
-        description: 'Backend engineering on a large, highly regulated insurance and travel-insurance platform.',
-        projects: byCompany('SulAmérica')
-      },
-      {
-        id: 'palmsoft',
-        label: 'PalmSoft',
-        description: 'Progression from Junior Developer to Senior Developer and Tech Lead, before co-founding Controle de Acesso.',
-        projects: byCompany('PalmSoft Tecnologia')
-      },
-      {
-        id: 'personal',
-        label: 'Personal Projects',
-        description: 'Side projects where I explore technologies and architectures outside my day-to-day stack.',
-        projects: byCompany('Personal Project')
-      }
-    ];
-    this.activeTab = this.tabs[0];
-  }
+  readonly tabs = computed<ProjectTab[]>(() => {
+    const projects = this.projectService.projects();
+    const tabText = this.t().projects.tabs;
 
-  selectTab(tab: ProjectTab): void {
-    this.activeTab = tab;
+    return TAB_ORDER.map(id => ({
+      id,
+      label: tabText[id].label,
+      description: tabText[id].description,
+      projects: projects
+        .filter(project => project.group === id)
+        .sort((a, b) => Number(b.featured) - Number(a.featured))
+    }));
+  });
+
+  readonly activeTab = computed(() =>
+    this.tabs().find(tab => tab.id === this.activeTabId()) ?? this.tabs()[0]
+  );
+
+  selectTab(id: ProjectGroup): void {
+    this.activeTabId.set(id);
   }
 
   onTabKeydown(event: KeyboardEvent, index: number): void {
@@ -64,8 +57,8 @@ export class ProjectsComponent {
       return;
     }
     event.preventDefault();
-    const next = (index + offset + this.tabs.length) % this.tabs.length;
-    this.selectTab(this.tabs[next]);
+    const next = (index + offset + TAB_ORDER.length) % TAB_ORDER.length;
+    this.selectTab(TAB_ORDER[next]);
     const buttons = (event.currentTarget as HTMLElement).parentElement?.querySelectorAll<HTMLButtonElement>('[role="tab"]');
     buttons?.[next]?.focus();
   }

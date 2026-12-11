@@ -1,5 +1,8 @@
-export interface ExperienceItem {
+export interface ExperienceShared {
   company: string;
+}
+
+export interface ExperienceText {
   role: string;
   location: string;
   period: string;
@@ -7,3 +10,5 @@ export interface ExperienceItem {
   highlights: string[];
   progression?: string[];
 }
+
+export type ExperienceItem = ExperienceShared & ExperienceText;
