@@ -7,4 +7,6 @@ export interface ProjectItem {
   highlights: string[];
   stack: string[];
   featured: boolean;
+  url?: string;
+  repositoryUrl?: string;
 }

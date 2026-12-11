@@ -105,6 +105,23 @@ export class ProjectService {
       ],
       stack: ['Spring Boot', 'Swagger/OpenAPI', 'Keycloak', 'Apache Kafka', 'REST', 'SOAP', 'BDD'],
       featured: false
+    },
+    {
+      slug: 'live-poll',
+      name: 'Live Poll',
+      company: 'Personal Project',
+      role: 'Full-Stack Developer',
+      summary: 'Real-time polling app: create a poll, share the link or QR code, and watch votes update on every open screen with no refresh. Express 5 and the plain ws library on the backend, React 19 on the frontend, deployed on Render and Vercel.',
+      highlights: [
+        'Hand-wrote the WebSocket layer on plain ws instead of Socket.IO: rooms, heartbeat, Origin check, per-connection message limits and close codes.',
+        'Used ports and adapters: REST handles commands (create, vote, close) while the socket only pushes events, keeping the business rules testable without sockets.',
+        'Built a resilient client with exponential backoff, jitter and automatic re-subscription, plus a cold-start banner for the free-tier API.',
+        'Covered with ~265 Vitest tests (unit, integration against a real server, and full page tests with a fake WebSocket), validated by mutation testing and run in GitHub Actions CI.'
+      ],
+      stack: ['Node.js', 'TypeScript', 'Express 5', 'WebSocket (ws)', 'Zod', 'React 19', 'Vite', 'Tailwind CSS', 'Vitest', 'GitHub Actions'],
+      featured: false,
+      url: 'https://live-poll-express.vercel.app',
+      repositoryUrl: 'https://github.com/draetus/live-poll-express'
     }
   ];
 

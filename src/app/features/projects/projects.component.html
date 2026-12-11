@@ -29,88 +29,64 @@
   </div>
 
   <div class="projects-page__section">
-    <div class="projects-page__header">
-      <h2>Featured projects</h2>
-      <p>The two projects with the deepest end-to-end technical ownership in my career so far.</p>
+    <div class="projects-page__tabs" role="tablist" aria-label="Projects by context">
+      <button
+        *ngFor="let tab of tabs; let i = index"
+        type="button"
+        role="tab"
+        class="projects-page__tab"
+        [class.projects-page__tab--active]="tab === activeTab"
+        [id]="'projects-tab-' + tab.id"
+        [attr.aria-selected]="tab === activeTab"
+        [attr.aria-controls]="'projects-panel-' + tab.id"
+        [attr.tabindex]="tab === activeTab ? 0 : -1"
+        (click)="selectTab(tab)"
+        (keydown)="onTabKeydown($event, i)">
+        {{ tab.label }}
+        <span class="projects-page__tab-count">{{ tab.projects.length }}</span>
+      </button>
     </div>
 
-    <div class="projects-page__featured-grid">
-      <article class="project-card project-card--featured" *ngFor="let project of featuredProjects">
-        <span class="project-card__featured-tag">Featured</span>
+    <div
+      class="projects-page__panel"
+      role="tabpanel"
+      [id]="'projects-panel-' + activeTab.id"
+      [attr.aria-labelledby]="'projects-tab-' + activeTab.id">
+      <p class="projects-page__panel-description">{{ activeTab.description }}</p>
 
-        <header class="project-card__header">
-          <div>
-            <p class="project-card__name">{{ project.name }}</p>
-            <p class="project-card__meta">{{ project.company }} · {{ project.role }}</p>
-          </div>
-        </header>
-
-        <p class="project-card__summary">{{ project.summary }}</p>
-
-        <ul class="project-card__highlights">
-          <li *ngFor="let highlight of project.highlights">{{ highlight }}</li>
-        </ul>
-
-        <div class="project-card__stack">
-          <span *ngFor="let tech of project.stack">{{ tech }}</span>
-        </div>
-      </article>
-    </div>
-  </div>
-
-  <div class="projects-page__section">
-    <div class="projects-page__header">
-      <h2>PalmSoft Tecnologia</h2>
-      <p>Progression from Junior Developer to Senior Developer and Tech Lead, before co-founding Controle de Acesso.</p>
-    </div>
-
-    <div class="projects-page__grid">
-      <article class="project-card" *ngFor="let project of palmsoftProjects">
-        <header class="project-card__header">
-          <div>
-            <p class="project-card__name">{{ project.name }}</p>
-            <p class="project-card__meta">{{ project.company }} · {{ project.role }}</p>
-          </div>
-        </header>
-
-        <p class="project-card__summary">{{ project.summary }}</p>
-
-        <ul class="project-card__highlights">
-          <li *ngFor="let highlight of project.highlights">{{ highlight }}</li>
-        </ul>
-
-        <div class="project-card__stack">
-          <span *ngFor="let tech of project.stack">{{ tech }}</span>
-        </div>
-      </article>
-    </div>
-  </div>
-
-  <div class="projects-page__section">
-    <div class="projects-page__header">
-      <h2>SulAmérica</h2>
-      <p>Backend engineering on a large, highly regulated insurance and travel-insurance platform.</p>
-    </div>
-
-    <div class="projects-page__grid">
-      <article class="project-card" *ngFor="let project of sulamericaProjects">
-        <header class="project-card__header">
-          <div>
-            <p class="project-card__name">{{ project.name }}</p>
-            <p class="project-card__meta">{{ project.company }} · {{ project.role }}</p>
-          </div>
-        </header>
-
-        <p class="project-card__summary">{{ project.summary }}</p>
-
-        <ul class="project-card__highlights">
-          <li *ngFor="let highlight of project.highlights">{{ highlight }}</li>
-        </ul>
-
-        <div class="project-card__stack">
-          <span *ngFor="let tech of project.stack">{{ tech }}</span>
-        </div>
-      </article>
+      <div class="projects-page__grid">
+        <ng-container *ngFor="let project of activeTab.projects">
+          <ng-container *ngTemplateOutlet="projectCard; context: { $implicit: project, featured: project.featured }"></ng-container>
+        </ng-container>
+      </div>
     </div>
   </div>
 </section>
+
+<ng-template #projectCard let-project let-featured="featured">
+  <article class="project-card" [class.project-card--featured]="featured">
+    <span *ngIf="featured" class="project-card__featured-tag">Featured</span>
+
+    <header class="project-card__header">
+      <div>
+        <p class="project-card__name">{{ project.name }}</p>
+        <p class="project-card__meta">{{ project.company }} · {{ project.role }}</p>
+      </div>
+    </header>
+
+    <p class="project-card__summary">{{ project.summary }}</p>
+
+    <ul class="project-card__highlights">
+      <li *ngFor="let highlight of project.highlights">{{ highlight }}</li>
+    </ul>
+
+    <div class="project-card__stack">
+      <span *ngFor="let tech of project.stack">{{ tech }}</span>
+    </div>
+
+    <div class="project-card__links" *ngIf="project.url || project.repositoryUrl">
+      <a *ngIf="project.url" class="project-card__link project-card__link--primary" [href]="project.url" target="_blank" rel="noopener noreferrer">Live demo</a>
+      <a *ngIf="project.repositoryUrl" class="project-card__link" [href]="project.repositoryUrl" target="_blank" rel="noopener noreferrer">Source code</a>
+    </div>
+  </article>
+</ng-template>
